@@ -10,7 +10,8 @@ import type { ShelfLang } from '@/components/TrainingSignupCard'
  * direita (com um leve esmaecido) e as bolinhas mostram qual está selecionada. A partir de md todas as
  * capas ficam lado a lado, sem deslizar.
  *
- * A capa selecionada fica maior, com opacidade total e borda laranja; as outras ficam menores e
+ * A capa selecionada carrega de imediato (eager, prioridade alta) e as outras ficam preguiçosas; o espaço de
+ * cada capa é reservado (aspect-ratio). A capa selecionada fica maior, com opacidade total e borda laranja; as outras ficam menores e
  * esmaecidas. Só transform e opacidade mudam (nada de reflow), então não há salto de layout.
  *
  * Lista = PUBLISHED_TRAININGS (lib/trainings.ts): 4, 5 ou 6 capas funcionam sem mexer aqui.
@@ -69,7 +70,7 @@ export default function TrainingShelf({
         // md+: sem rolagem, todas lado a lado.
         className="flex snap-x snap-mandatory items-center gap-4 overflow-x-auto px-[calc(50%-75px)] py-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:snap-none md:justify-center md:gap-5 md:overflow-visible md:px-0"
       >
-        {PUBLISHED_TRAININGS.map((id, i) => {
+        {PUBLISHED_TRAININGS.map((id) => {
           const active = id === selected
           const info = TRAININGS[id]
           const title = info.title[lang]
@@ -93,12 +94,16 @@ export default function TrainingShelf({
                 width={400}
                 height={711}
                 alt={`${ALT_PREFIX[lang]}: ${title}`}
-                // Só a primeira capa (a imagem principal da página) carrega já; as demais, ao se aproximar.
-                loading={i < 1 ? 'eager' : 'lazy'}
-                {...(i === 0 ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
-                decoding="async"
+                // A capa SELECIONADA (a do ?t=N, a do resultado do seletor ou a que a pessoa tocou) carrega
+                // já, com prioridade alta e decodificação imediata. Só as outras ficam preguiçosas. Quando a
+                // seleção muda no navegador, o atributo troca de lazy para eager e o download começa na hora.
+                loading={active ? 'eager' : 'lazy'}
+                decoding={active ? 'sync' : 'async'}
+                {...(active ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
                 draggable={false}
-                style={{ height: 'auto' }}
+                // Espaço reservado (proporção da capa + fundo escuro) para não haver salto nem vazio branco
+                // enquanto a imagem chega.
+                style={{ height: 'auto', aspectRatio: '400 / 711' }}
                 // Sem a miniatura (treinamento novo ainda sem ela): cai na capa grande.
                 onError={(e) => {
                   const img = e.currentTarget
@@ -106,7 +111,7 @@ export default function TrainingShelf({
                   img.dataset.fallback = '1'
                   img.src = info.cover[lang]
                 }}
-                className="block w-full rounded-[3px]"
+                className="block w-full rounded-[3px] bg-[#171717]"
               />
             </button>
           )
