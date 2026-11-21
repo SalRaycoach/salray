@@ -7,6 +7,8 @@ import { articles, clusters, getChildArticles, getRelatedReading } from '@/lib/r
 import { getArticleSchema } from '@/lib/schema'
 import { markdownToHtml, stripFaqHeading } from '@/lib/mdx'
 import ArticleFaq from '@/components/ArticleFaq'
+import Exercise from '@/components/Exercise'
+import { exercises } from '@/lib/exercises'
 import ChooseTrainingCard from '@/components/ChooseTrainingCard'
 import { crisisResource, SITE_URL } from '@/lib/config'
 
@@ -46,6 +48,7 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
   // vem de getRelatedReading (3 artigos do mesmo tema, sem repetir links do corpo).
   const curatedRelated = articles.filter((a) => article.relatedArticles.includes(a.slug))
   const relatedReading = getRelatedReading(article)
+  const exercise = exercises[article.slug]
   const seriesArticles = article.tipo === 'pilar' ? getChildArticles(article.slug) : []
   const parentPillar = article.pillarSlug ? articles.find((a) => a.slug === article.pillarSlug) : undefined
   const pillarUrl = parentPillar
@@ -109,6 +112,10 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
         <article className="max-w-2xl" dangerouslySetInnerHTML={{ __html: html }} />
 
         <ArticleFaq heading="Frequently Asked Questions" items={article.faq} />
+
+        {/* Exercício do artigo (lib/exercises.ts): depois do último conteúdo, antes do aviso, das
+            chamadas finais, da leitura relacionada e do rodapé. Sem entrada no arquivo, nada aparece. */}
+        {exercise && <Exercise exercise={exercise} />}
 
         {article.needsProfessionalCareNote && (
           <div className="max-w-2xl mt-4 bg-pale-aqua rounded-lg p-6">
