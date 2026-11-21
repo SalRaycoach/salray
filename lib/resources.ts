@@ -181,6 +181,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'overthinking-emotional-overload',
     tipo: 'pilar',
     title: 'Overthinking, Racing Thoughts & Constant Worry: A Complete Guide',
+    metaTitle: 'Overthinking & Racing Thoughts: A Complete Guide',
     keyword: 'overthinking racing thoughts constant worry',
     excerpt:
       'Overthinking usually means your mind is trying to solve an unresolved problem, not that something is wrong with you. Here is the complete picture.',
@@ -314,6 +315,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'overthinking-emotional-overload',
     tipo: 'pilar',
     title: 'Anxiety Symptoms & Chronic Anxiety: What the Pattern Looks Like',
+    metaTitle: 'Anxiety Symptoms & Chronic Anxiety Explained',
     keyword: 'anxiety symptoms chronic anxiety',
     excerpt:
       'Anxiety that shows up constantly, not just occasionally, follows a recognizable pattern. Here is what it can look like, and when to seek clinical support.',
@@ -501,6 +503,7 @@ If anxiety is frequent, physically intense, or tied to panic attacks, **this is 
     cluster: 'emotional-patterns-self-sabotage',
     tipo: 'pilar',
     title: 'Unresolved Trauma & Recovery: What the Process Actually Looks Like',
+    metaTitle: 'Unresolved Trauma & Recovery: What It Looks Like',
     keyword: 'unresolved trauma recovery',
     excerpt:
       'Unresolved trauma often shapes daily reactions without being obvious. Here is how to recognize it, what recovery involves, and when to seek clinical care.',
@@ -622,6 +625,7 @@ If you are in crisis or feel unsafe, contact local emergency services or the 988
     cluster: 'relationships-boundaries',
     tipo: 'pilar',
     title: 'Toxic Relationships & Abuse Patterns: A Complete Guide',
+    metaTitle: 'Toxic Relationships & Abuse Patterns Guide',
     keyword: 'toxic relationships abuse patterns',
     excerpt:
       'Toxic relationship patterns often feel familiar rather than obviously wrong. Here is how to recognize them and what rebuilding afterward can look like.',
@@ -735,6 +739,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'relationships-boundaries',
     tipo: 'pilar',
     title: 'Attachment, Trust & Boundaries in Relationships: A Complete Guide',
+    metaTitle: 'Attachment, Trust & Boundaries: A Complete Guide',
     keyword: 'attachment trust boundaries relationships',
     excerpt:
       'Trust issues, fear of abandonment, and difficulty with boundaries usually share a common root. Here is how they connect and what rebuilding looks like.',
@@ -840,6 +845,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'self-trust-identity',
     tipo: 'pilar',
     title: 'Self-Worth, Self-Esteem & Fear of Failure: A Complete Guide',
+    metaTitle: 'Self-Worth & Fear of Failure: A Complete Guide',
     keyword: 'self-worth self-esteem fear of failure',
     excerpt:
       'Low self-worth and fear of failure often start with conditional approval and get reinforced by comparison. Here is how it works and how to rebuild it.',
@@ -953,6 +959,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'emotional-patterns-self-sabotage',
     tipo: 'pilar',
     title: 'People-Pleasing, Perfectionism & Self-Sabotage: A Complete Guide',
+    metaTitle: 'People-Pleasing & Perfectionism: A Complete Guide',
     keyword: 'people pleasing perfectionism self-sabotage',
     excerpt:
       'People-pleasing and perfectionism often work together to keep self-sabotage running. Here is how the pattern connects and how to interrupt it.',
@@ -1058,6 +1065,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'life-direction-rebuilding',
     tipo: 'pilar',
     title: 'Life Direction, Identity & Starting Over: A Complete Guide',
+    metaTitle: 'Life Direction & Starting Over: A Complete Guide',
     keyword: 'life direction identity starting over',
     excerpt:
       'Feeling lost or facing an identity crisis after a major life change is common. Here is what rebuilding direction actually involves.',
@@ -1163,6 +1171,7 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
     cluster: 'high-functioning-anxiety',
     tipo: 'pilar',
     title: 'Why Do I Feel Anxious Even When Everything Looks Fine From the Outside?',
+    metaTitle: 'Why Do I Feel Anxious When Life Looks Fine?',
     keyword: 'high functioning anxiety',
     excerpt:
       'High-functioning anxiety hides behind competence and achievement. Here is what the pattern actually looks like, and when to seek clinical support.',
@@ -1349,4 +1358,69 @@ export const articles: Article[] = [...seedArticles, ...loadGeneratedArticles()]
 
 export function getArticlesByCluster(cluster: ClusterSlug): Article[] {
   return articles.filter((a) => a.cluster === cluster)
+}
+
+/**
+ * Slugs de artigos que já aparecem como link no corpo do artigo: links /resources/... no texto, os
+ * atalhos (#pillar) e (#related) (ver a página do artigo) e o guia-pai mostrado sob o H1.
+ * A leitura relacionada nunca repete nenhum deles.
+ */
+function getBodyLinkedSlugs(article: Article): Set<string> {
+  const linked = new Set<string>()
+  for (const match of article.content.matchAll(/\]\(\/resources\/[^/)]+\/([^/)#]+)\/?[^)]*\)/g)) {
+    if (match[1]) linked.add(match[1])
+  }
+  if (article.pillarSlug) linked.add(article.pillarSlug)
+  if (article.content.includes('(#related)')) {
+    const first = articles.find((a) => article.relatedArticles.includes(a.slug))
+    if (first) linked.add(first.slug)
+  }
+  return linked
+}
+
+// Tema vizinho usado só para completar 3 itens quando o próprio cluster é pequeno demais
+// (Overthinking & Emotional Overload tem 4 artigos no total).
+const ADJACENT_CLUSTER: Partial<Record<ClusterSlug, ClusterSlug>> = {
+  'overthinking-emotional-overload': 'high-functioning-anxiety',
+}
+
+/**
+ * "Related Reading" do fim do artigo: 3 artigos diferentes do mesmo tema (cluster), nunca o próprio
+ * artigo nem um que já tenha link no corpo. Ordem: os relacionados escolhidos no próprio artigo
+ * (relatedArticles) do mesmo cluster; os irmãos do mesmo guia; o resto do cluster, a partir do artigo
+ * seguinte na lista (assim os links se espalham em vez de sempre apontar para os mesmos). Os filhos
+ * da série de um pilar, que já têm lista própria na página ("Articles in This Series"), só entram
+ * se faltar artigo; por último, o tema vizinho (ADJACENT_CLUSTER).
+ */
+export function getRelatedReading(article: Article, limit = 3): Article[] {
+  const bodyLinked = getBodyLinkedSlugs(article)
+  const series = new Set(article.tipo === 'pilar' ? getChildArticles(article.slug).map((a) => a.slug) : [])
+  const usable = (a: Article) => a.slug !== article.slug && !bodyLinked.has(a.slug)
+  const fresh = (a: Article) => usable(a) && !series.has(a.slug)
+
+  const ownIndex = articles.findIndex((a) => a.slug === article.slug)
+  const rotated = [...articles.slice(ownIndex + 1), ...articles.slice(0, ownIndex)]
+  const sameCluster = rotated.filter((a) => a.cluster === article.cluster)
+
+  const curated = article.relatedArticles
+    .map((slug) => sameCluster.find((a) => a.slug === slug))
+    .filter((a): a is Article => !!a)
+  const pillarKey = article.pillarSlug ?? (article.tipo === 'pilar' ? article.slug : undefined)
+  const siblings = pillarKey ? sameCluster.filter((a) => a.pillarSlug === pillarKey || a.slug === pillarKey) : []
+  const adjacent = ADJACENT_CLUSTER[article.cluster]
+  const neighbours = adjacent ? rotated.filter((a) => a.cluster === adjacent) : []
+
+  const picked: Article[] = []
+  const add = (list: Article[], accept: (a: Article) => boolean) => {
+    for (const candidate of list) {
+      if (picked.length === limit) return
+      if (accept(candidate) && !picked.some((p) => p.slug === candidate.slug)) picked.push(candidate)
+    }
+  }
+  add(curated, fresh)
+  add(siblings, fresh)
+  add(sameCluster, fresh)
+  add(sameCluster, usable)
+  add(neighbours, usable)
+  return picked
 }

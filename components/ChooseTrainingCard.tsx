@@ -4,7 +4,8 @@ import { PUBLISHED_TRAININGS, TRAININGS } from '@/lib/trainings'
 /**
  * Cartão compacto do fim dos artigos em inglês: leva para /first-steps/ (a página de todos os
  * treinamentos). É o mesmo em todos os artigos; não escolhe treinamento por tema. Mostra as capas
- * dos treinamentos publicados (até 3), pequenas e inclinadas.
+ * dos treinamentos publicados (até 3), pequenas e inclinadas, cada uma com texto alternativo
+ * "Cover of the training: [título]".
  */
 const TILTS = ['-rotate-6', 'rotate-3', '-rotate-3']
 
@@ -13,14 +14,14 @@ export default function ChooseTrainingCard() {
 
   return (
     <div className="rounded-2xl border border-charcoal/15 bg-[#171717] p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-6">
-      <div className="shrink-0 flex items-center justify-center gap-2 py-2" aria-hidden="true">
+      <div className="shrink-0 flex items-center justify-center gap-2 py-2">
         {shown.map((id, i) => (
           <img
             key={id}
             src={TRAININGS[id].cover.en}
             width={630}
             height={1120}
-            alt=""
+            alt={`Cover of the training: ${TRAININGS[id].title.en}`}
             loading="lazy"
             decoding="async"
             style={{ height: 'auto' }}

@@ -98,17 +98,26 @@ export function getFaqPageSchema() {
   }
 }
 
+/**
+ * Autor dos artigos em inglês: o mesmo que aparece na linha "Written by SAL Ray, Emotional & Life
+ * Rebuilding Coach" sob o H1 (nome, cargo e link para /about/).
+ */
+export function buildArticleAuthor() {
+  return {
+    '@type': 'Person',
+    name: business.nome,
+    jobTitle: business.jobTitle,
+    url: `${SITE_URL}/about/`,
+  }
+}
+
 /** /resources/[cluster]/[slug]: Article + FAQPage + BreadcrumbList */
 export function getArticleSchema(article: Article, clusterName: string) {
   const articleSchema = {
     '@type': 'Article',
     headline: article.title.slice(0, 110),
     description: article.excerpt,
-    author: {
-      '@type': 'Person',
-      name: business.nome,
-      url: `${SITE_URL}/about/`,
-    },
+    author: buildArticleAuthor(),
     publisher: {
       '@type': 'Organization',
       name: business.nome,
