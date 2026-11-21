@@ -3,9 +3,10 @@ import { ogImagesFor, twitterFor } from '@/lib/og'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import SchemaOrg from '@/components/SchemaOrg'
-import { articles, clusters, getChildArticles } from '@/lib/resources'
+import { articles, clusters, getChildArticles, getRelatedReading } from '@/lib/resources'
 import { getArticleSchema } from '@/lib/schema'
-import { markdownToHtml } from '@/lib/mdx'
+import { markdownToHtml, stripFaqHeading } from '@/lib/mdx'
+import ArticleFaq from '@/components/ArticleFaq'
 import ChooseTrainingCard from '@/components/ChooseTrainingCard'
 import { crisisResource, SITE_URL } from '@/lib/config'
 
@@ -41,17 +42,20 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
 
   const cluster = clusters.find((c) => c.slug === article.cluster)
   const schema = getArticleSchema(article, cluster?.name ?? article.cluster)
-  const related = articles.filter((a) => article.relatedArticles.includes(a.slug))
+  // `curatedRelated` só alimenta o atalho (#related) dentro do texto; a lista "Related Reading" do fim
+  // vem de getRelatedReading (3 artigos do mesmo tema, sem repetir links do corpo).
+  const curatedRelated = articles.filter((a) => article.relatedArticles.includes(a.slug))
+  const relatedReading = getRelatedReading(article)
   const seriesArticles = article.tipo === 'pilar' ? getChildArticles(article.slug) : []
   const parentPillar = article.pillarSlug ? articles.find((a) => a.slug === article.pillarSlug) : undefined
   const pillarUrl = parentPillar
     ? `/resources/${parentPillar.cluster}/${parentPillar.slug}/`
     : `/resources/${article.cluster}/`
-  const relatedUrl = related[0]
-    ? `/resources/${related[0].cluster}/${related[0].slug}/`
+  const relatedUrl = curatedRelated[0]
+    ? `/resources/${curatedRelated[0].cluster}/${curatedRelated[0].slug}/`
     : `/resources/${article.cluster}/`
   const html = markdownToHtml(
-    article.content
+    stripFaqHeading(article.content)
       .replaceAll('(#consultation)', '(/book-a-session/)')
       .replaceAll('(#community)', '(/4-week-experience/#application)')
       .replaceAll('(#pillar)', `(${pillarUrl})`)
@@ -82,6 +86,14 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
         </span>
         <h1 className="font-display text-4xl text-charcoal mt-2 mb-4 max-w-3xl">{article.title}</h1>
 
+        <p className={`font-body text-sm text-charcoal/60 max-w-3xl ${parentPillar ? 'mb-4' : 'mb-8'}`}>
+          Written by{' '}
+          <Link href="/about/" className="text-aqua underline underline-offset-2">
+            SAL Ray
+          </Link>
+          , Emotional & Life Rebuilding Coach · Updated {new Date(article.dateModified).toLocaleDateString('en-US')}
+        </p>
+
         {parentPillar && (
           <p className="font-body text-sm text-charcoal/60 mb-8">
             Part of the complete guide:{' '}
@@ -96,6 +108,8 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
 
         <article className="max-w-2xl" dangerouslySetInnerHTML={{ __html: html }} />
 
+        <ArticleFaq heading="Frequently Asked Questions" items={article.faq} />
+
         {article.needsProfessionalCareNote && (
           <div className="max-w-2xl mt-4 bg-pale-aqua rounded-lg p-6">
             <p className="font-body text-sm text-charcoal/80 leading-relaxed">{crisisResource}</p>
@@ -105,7 +119,8 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
         {/* Fim do artigo (Fase B do PDF 1): cartão do treinamento no lugar do CTA direto
             da sessão. A sessão continua numa linha discreta logo abaixo; os artigos com
             ctaOverride (12, ansiedade funcional) mantêm o destino 4-Week Experience e o
-            mesmo evento de analytics de antes. */}
+            mesmo evento de analytics de antes. O botão principal é só "See the trainings"; a
+            4-Week Experience e a sessão são sempre links de texto secundários. */}
         <div className="max-w-2xl mt-12">
           <p className="font-body text-xs uppercase tracking-widest text-aqua mb-3">
             End of the article · what to do next
@@ -143,11 +158,11 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
           </div>
         )}
 
-        {related.length > 0 && (
+        {relatedReading.length > 0 && (
           <div className="max-w-2xl mt-12">
             <h2 className="font-body text-xs uppercase tracking-widest text-aqua mb-4">Related Reading</h2>
             <ul className="space-y-2">
-              {related.map((r) => (
+              {relatedReading.map((r) => (
                 <li key={r.slug}>
                   <Link
                     href={`/resources/${r.cluster}/${r.slug}/`}
