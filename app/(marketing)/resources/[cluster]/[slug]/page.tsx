@@ -117,10 +117,9 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
         )}
 
         {/* Fim do artigo (Fase B do PDF 1): cartão do treinamento no lugar do CTA direto
-            da sessão. A sessão continua numa linha discreta logo abaixo; os artigos com
-            ctaOverride (12, ansiedade funcional) mantêm o destino 4-Week Experience e o
-            mesmo evento de analytics de antes. O botão principal é só "See the trainings"; a
-            4-Week Experience e a sessão são sempre links de texto secundários. */}
+            da sessão. O botão principal é só "See the trainings"; logo abaixo, em todos os
+            artigos, o link de texto secundário (sem botão) leva à 4-Week Experience, com o mesmo
+            evento de analytics que os artigos de ansiedade funcional (ctaOverride) já usavam. */}
         <div className="max-w-2xl mt-12">
           <p className="font-body text-xs uppercase tracking-widest text-aqua mb-3">
             End of the article · what to do next
@@ -129,11 +128,11 @@ export default function ArticlePage({ params }: { params: { cluster: string; slu
           <p className="mt-5 text-center font-body text-sm text-charcoal/70">
             Prefer to talk it through?{' '}
             <Link
-              href={article.ctaOverride?.href ?? '/book-a-session/'}
-              data-event={article.ctaOverride?.event ?? 'book_session_cta_click'}
+              href="/4-week-experience/"
+              data-event="four_week_apply_click"
               className="underline underline-offset-4 hover:text-orange"
             >
-              {article.ctaOverride ? 'Apply for the 4-Week Experience' : 'Book a session with me'}
+              Apply for the 4-Week Experience
             </Link>
           </p>
         </div>

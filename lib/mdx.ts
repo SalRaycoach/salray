@@ -20,7 +20,7 @@ function inline(text: string): string {
  * (as mesmas do schema FAQPage), logo abaixo deste título; por isso o título sai do markdown e é
  * desenhado pelo componente ArticleFaq. Sem dados de FAQ, o título vazio simplesmente não aparece.
  */
-const FAQ_HEADING_LINE = /^## (Frequently Asked Questions|Perguntas Frequentes)[ 	]*$/gim
+const FAQ_HEADING_LINE = /^## Frequently Asked Questions[ 	]*$/gim
 
 export function stripFaqHeading(markdown: string): string {
   return markdown.replace(FAQ_HEADING_LINE, '').trimEnd()

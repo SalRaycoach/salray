@@ -99,14 +99,14 @@ export function getFaqPageSchema() {
 }
 
 /**
- * Autor dos artigos: o mesmo que aparece na linha "Written by SAL Ray, Emotional & Life Rebuilding
- * Coach" sob o H1 (nome, cargo e link para /about/). `jobTitle` PT quando o artigo é em português.
+ * Autor dos artigos em inglês: o mesmo que aparece na linha "Written by SAL Ray, Emotional & Life
+ * Rebuilding Coach" sob o H1 (nome, cargo e link para /about/).
  */
-export function buildArticleAuthor(jobTitle: string = business.jobTitle) {
+export function buildArticleAuthor() {
   return {
     '@type': 'Person',
     name: business.nome,
-    jobTitle,
+    jobTitle: business.jobTitle,
     url: `${SITE_URL}/about/`,
   }
 }
