@@ -5,7 +5,7 @@ import TrainingQuiz from '@/components/TrainingQuiz'
 import TrainingShelf from '@/components/TrainingShelf'
 import TrainingSignupCard, { type ShelfLang } from '@/components/TrainingSignupCard'
 import { trackEvent } from '@/lib/analytics'
-import { PUBLISHED_TRAININGS, TRAININGS, type Training } from '@/lib/trainings'
+import { PUBLISHED_TRAININGS, TRAININGS, coverThumb, type Training } from '@/lib/trainings'
 
 /**
  * Página de treinamentos (/first-steps/ em inglês, /pt/primeiros-passos/ em português): título com a
@@ -73,6 +73,25 @@ function writeQuizPick(id: Training | null) {
   } catch {
     /* sessionStorage indisponível (janela privada, bloqueio): a seleção só não é lembrada. */
   }
+}
+
+/**
+ * Pré-carregamento da capa escolhida: a página é estática, então o servidor não sabe o ?t=N nem o
+ * resultado do seletor (sessionStorage). Este script minúsculo roda assim que o navegador lê o HTML,
+ * antes da hidratação, e já pede a miniatura certa com prioridade alta (<link rel="preload">). Quando
+ * o React aplica a seleção, a imagem já está a caminho (ou pronta). Mesma regra de TrainingsHub:
+ * seletor (só com withQuiz) > ?t=N. Sem escolha, ou se for o primeiro treinamento (que já carrega
+ * eager no HTML), não faz nada.
+ */
+function preloadScript(lang: ShelfLang, withQuiz: boolean): string {
+  const map: Record<string, { p: string; u: string }> = {}
+  for (const id of PUBLISHED_TRAININGS) map[id] = { p: TRAININGS[id].downloadParam, u: coverThumb(id, lang) }
+  return `(function(){try{var m=${JSON.stringify(map)},first=${JSON.stringify(PUBLISHED_TRAININGS[0])},id=null,`
+    + `q=${withQuiz ? `window.sessionStorage.getItem(${JSON.stringify(QUIZ_PICK_KEY)})` : 'null'},`
+    + `t=new URLSearchParams(window.location.search).get('t');`
+    + `if(q&&m[q])id=q;else if(t){for(var k in m){if(m[k].p===t)id=k}}`
+    + `if(id&&id!==first){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=m[id].u;`
+    + `l.setAttribute('fetchpriority','high');document.head.appendChild(l)}}catch(e){}})();`
 }
 
 export default function TrainingsHub({
@@ -147,6 +166,7 @@ export default function TrainingsHub({
   return (
     <>
       <section id="trainings" aria-label={t.eyebrow} className="mx-auto max-w-content scroll-mt-4 px-6 pt-10 pb-12 md:pt-16 md:pb-16">
+        <script dangerouslySetInnerHTML={{ __html: preloadScript(lang, withQuiz) }} />
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-3 font-body text-xs uppercase tracking-widest text-aqua">{t.eyebrow}</p>
           <h1 className="mb-4 font-display text-3xl leading-tight text-charcoal sm:text-4xl md:text-5xl">
