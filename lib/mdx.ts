@@ -1,6 +1,6 @@
 /**
  * Parser markdown minimalista para o conteúdo dos artigos (sem dependência externa).
- * Suporta: ## / ### headings, **negrito**, [texto](link), parágrafos e tabelas | | |.
+ * Suporta: ## / ### headings, **negrito**, [texto](link), listas com marcadores ("- item"), parágrafos e tabelas | | |.
  * Um parágrafo que é só um link continua sendo um link de texto (sem botão): o botão principal do
  * fim do artigo é o cartão de treinamentos, e o convite da 4-Week Experience é só um link secundário.
  */
@@ -91,6 +91,20 @@ export function markdownToHtml(markdown: string): string {
         )
       }
       html.push('</tbody></table></div>')
+      continue
+    }
+
+    if (trimmed.startsWith('- ')) {
+      const items: string[] = []
+      while (i < lines.length && (lines[i] ?? '').trim().startsWith('- ')) {
+        items.push((lines[i] ?? '').trim().slice(2))
+        i++
+      }
+      html.push(
+        '<ul class="list-disc pl-6 space-y-2 mb-5 text-charcoal/85 leading-relaxed">' +
+          items.map((item) => `<li>${inline(item)}</li>`).join('') +
+          '</ul>'
+      )
       continue
     }
 

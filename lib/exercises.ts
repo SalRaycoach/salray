@@ -65,4 +65,48 @@ export const exercises: Record<string, ExerciseData> = {
     title: '"Enough" has a number',
     body: 'Before your next important task or message, decide ahead of time what "enough" looks like: how many minutes, how many checks. Write it down. When you reach that point, send it or hand it in. Afterward, write one line: what happened of the things I feared?',
   },
+  'chemistry-and-consistency-in-early-dating': {
+    title: 'The two lists',
+    intro: 'Take ten minutes with a pen and paper. Think of someone you are seeing or recently saw.',
+    steps: [
+      'Chemistry list. Write three words that describe how you feel around them.',
+      'Consistency list. Write three things they did, with dates, that you can point to.',
+      'Ask yourself one question and write the answer: "If I only had the consistency list, would I want to continue?"',
+      'Choose one small step for this week: ask one honest question about intentions, or suggest one ordinary-day plan and see how they respond.',
+    ],
+    closing: 'Come back to your two lists in a week and add to them.',
+  },
+  'lack-of-confidence-vs-low-self-worth': {
+    title: 'One thing that is not about performance',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write down one thing you are doing well at, a skill or a task. Next to it, write what practice could improve it this week. This is your confidence work.',
+      'Write down one thing you value about yourself that has nothing to do with what you accomplish, such as how you treat people, your humor, or your loyalty.',
+      'Write one sentence you would say to a friend who felt the way you feel right now.',
+      'Read the sentence out loud once, and choose one small way to act on it today.',
+    ],
+    closing: 'Repeat this once a day for a week and notice which of the two feels harder. That tells you where to focus.',
+  },
+  'understanding-attachment-without-turning-it-into-a-label': {
+    title: 'Describe one moment',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Choose one recent moment in a relationship when you felt a strong reaction.',
+      'Write four short lines: what happened, what you felt in your body, what you wanted to do, and what you did.',
+      'Write one sentence about what this moment might remind you of from earlier in your life, if anything.',
+      'Write one more direct sentence you could say next time, and say it out loud once.',
+    ],
+    closing: 'Repeat with a different moment each day this week. After seven moments, read them together and look for what repeats.',
+  },
+  'when-your-partner-asks-for-space': {
+    title: 'Steady yourself during the space',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write the story your mind is telling you in one sentence.',
+      'Underneath, write what you actually know for sure. Facts only.',
+      'Write one thing you need from the relationship and one sentence you could say when you reconnect.',
+      'Choose one grounding activity for today, such as a walk, a call with a friend, or an early night, and do it.',
+    ],
+    closing: 'If the same fear comes up in several relationships, that is useful information about a pattern, and it is something you can work on.',
+  },
 }
