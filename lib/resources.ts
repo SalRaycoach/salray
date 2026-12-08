@@ -22,6 +22,9 @@ export type Cluster = {
   slug: ClusterSlug
   name: string
   description: string
+  // Texto de abertura da pagina do tema (um item por paragrafo), mostrado no lugar da descricao curta.
+  // A descricao continua sendo usada na meta description e no schema.
+  intro?: string[]
 }
 
 export const clusters: Cluster[] = [
@@ -30,36 +33,60 @@ export const clusters: Cluster[] = [
     name: 'Overthinking & Emotional Overload',
     description:
       'Articles on racing thoughts, constant worry, and the exhaustion of carrying too much for too long, and what it can look like to calm an overactive mind.',
+    intro: [
+      'Overthinking is the habit of replaying, predicting, and analyzing the same thoughts without reaching a decision or relief. Emotional overload is what happens when too much builds up at once and everything feels urgent. They often travel together, and both are patterns you can learn to see.',
+      'The articles here explain what keeps the loop going, how to interrupt it in the moment, and how to build small daily habits that give your mind somewhere to land. Start with the article that matches what you are feeling right now, and use the exercises at the end to practice.',
+    ],
   },
   {
     slug: 'emotional-patterns-self-sabotage',
     name: 'Emotional Patterns & Self-Sabotage',
     description:
       'Articles on why the same reactions and setbacks keep repeating, and how unresolved patterns from the past can keep showing up in the present.',
+    intro: [
+      'Emotional patterns are reactions that repeat: the way you respond to criticism, to pressure, to success, or to someone\'s disappointment. Most of them started as a way to protect you, and they keep running long after the situation that created them has changed. Self-sabotage is one of the clearest examples, because it shows up exactly when something you want comes close.',
+      'The articles here follow one method. First, learn to identify the pattern in your own life: the trigger, the reaction, the payoff, and the cost. Then interrupt it with a small pause, and build a new habit through repetition. Start with a complete guide if you want the full picture, or with a single article if one title sounds like you.',
+    ],
   },
   {
     slug: 'relationships-boundaries',
     name: 'Relationships & Boundaries',
     description:
       'Articles on repeating relationship patterns, difficulty setting boundaries, and rebuilding trust, in others and in yourself.',
+    intro: [
+      'The way you handle closeness, boundaries, and conflict is made of patterns: pulling away, giving too much, avoiding hard topics, or repeating a familiar dynamic with different people. The faces change, but the shape stays the same.',
+      'The articles here treat these as patterns to understand, not as flaws. Each one shows how to identify the pattern, how to pause before the usual reaction, and how to practice a more direct response until it becomes a habit. You can read them alone, and they work whether or not you are in a relationship right now.',
+    ],
   },
   {
     slug: 'self-trust-identity',
     name: 'Self-Trust & Identity',
     description:
       'Articles on rebuilding confidence, quieting self-doubt, and reconnecting with a clearer sense of who you are.',
+    intro: [
+      'Self-trust is the experience of being able to rely on yourself: your judgment, your word to yourself, and your ability to handle what comes. It weakens when you override your needs, doubt every decision, or measure your worth by results, and it rebuilds through many small moments of keeping your word.',
+      'The articles here cover self-doubt, impostor feelings, fear of failure, comparison, and the difference between confidence and self-worth. Each one follows the same path: identify the pattern, interrupt it, and build a new habit. Choose the title that sounds most like what you are living, and finish with the exercise at the end.',
+    ],
   },
   {
     slug: 'life-direction-rebuilding',
     name: 'Life Direction & Rebuilding',
     description:
       'Articles on starting over, finding direction after a major life transition, and rebuilding a life that feels like your own again.',
+    intro: [
+      'Feeling lost, burned out, or unsure who you are after a big change is more common than it looks, and it rarely means you are behind. Often it means an old pattern, such as living by expectations, pushing past your limits, or waiting for certainty, has met a moment when your life no longer fits.',
+      'The articles here help you identify what is happening, separate old reactions from what your situation actually needs, and rebuild direction through small experiments, not through one big decision. You do not need a full plan. You need the next small step and a way to learn from it.',
+    ],
   },
   {
     slug: 'high-functioning-anxiety',
     name: 'High-Functioning Anxiety',
     description:
       'Articles on carrying anxiety while still performing, achieving, and holding everything together on the outside, and what it can look like to stop running on that pattern.',
+    intro: [
+      'High-functioning anxiety is a way people describe living with constant inner pressure while looking composed on the outside: meeting deadlines, helping everyone, and rarely letting anyone see the effort. It is not a clinical diagnosis. It is a pattern, and patterns can be understood and changed.',
+      'The articles here look at what keeps the pattern running, such as overpreparing, second-guessing, and never feeling that you have done enough. Each one shows how to recognize your version of the pattern, how to interrupt it, and how to build a steadier habit in its place. If your distress is heavy or constant, speaking with a licensed professional is a good step, and coaching can sit beside that support, not replace it.',
+    ],
   },
 ]
 

@@ -396,4 +396,39 @@ export const exercises: Record<string, ExerciseData> = {
       'After you take it, write what happened and what you learned.',
     ],
   },
+  'why-dont-i-feel-good-enough-no-matter-what-i-achieve': {
+    title: 'Define enough, then close the day',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Choose one task or goal you are working on.',
+      'Finish the sentence: "This is enough when ___."',
+      'Write three things from today that are done or moved forward.',
+      'Read them aloud without adding "but."',
+      'Choose a two-minute closing ritual and decide when you will do it tomorrow.',
+    ],
+    closing: 'Repeat each evening for a week.',
+  },
+  'why-do-i-feel-like-i-dont-know-my-purpose': {
+    title: 'Three threads',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write three moments from the last month when you felt alive or useful.',
+      'Write what was common among them.',
+      'Write one value you want to live more.',
+      'Choose one small action that follows one thread, and write when you will do it this week.',
+      'After you do it, write what you noticed.',
+    ],
+  },
+  'rebuilding-your-life-without-starting-from-zero': {
+    title: 'Keep, adjust, release',
+    intro: 'Take fifteen minutes.',
+    steps: [
+      'Draw three columns: keep, adjust, release.',
+      'Write at least three items in each.',
+      'Circle one item you will change in the next 30 days.',
+      'Write the first small step and when you will do it.',
+      'At the end of the week, write what you kept, adjusted, or released.',
+    ],
+    closing: 'Review the columns again at the 30-day mark.',
+  },
 }
