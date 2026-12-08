@@ -988,6 +988,21 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
         answer:
           'No. Coaching supports everyday patterns and habits. If your distress is heavy or constant, a licensed professional is a good step.',
       },
+      {
+        question: 'Why do compliments not stick?',
+        answer:
+          'If your worth feels conditional on results, praise lands as a temporary relief and not as information about who you are. Building a record of what you did and your own part in it makes praise easier to accept.',
+      },
+      {
+        question: 'Is impostor syndrome a diagnosis?',
+        answer:
+          'No. It is a common description for a pattern of self-doubt despite evidence of competence, and it responds to small, repeated experiences that show you what you can do.',
+      },
+      {
+        question: 'How do I stop comparing myself to others?',
+        answer:
+          'You may not stop completely, but you can loosen its grip. Notice the comparison, ask what it points to that you want, and measure yourself against your own past and your own definition of a good week.',
+      },
     ],
   },
   {
@@ -1110,6 +1125,21 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
         answer:
           'No. Coaching supports everyday patterns and habits. If your distress is heavy or constant, a licensed professional is a good step.',
       },
+      {
+        question: 'What is the difference between people-pleasing and being kind?',
+        answer:
+          'Kindness includes your own needs. People-pleasing gives up your needs to avoid discomfort or disapproval. A useful test is whether you could say no and still feel respected by yourself.',
+      },
+      {
+        question: 'Why do I feel guilty when I say no?',
+        answer:
+          'The old pattern treats a no as a risk to your safety or your relationships. The guilt is a habit of that alarm, not a measure of your character, and it usually fades as you practice small, kind refusals.',
+      },
+      {
+        question: 'Can I be a perfectionist and a people-pleaser at the same time?',
+        answer:
+          'Yes, and it is very common. Perfectionism protects you from criticism, and people-pleasing protects you from disapproval, so each one makes the other feel necessary.',
+      },
     ],
   },
   {
@@ -1231,6 +1261,21 @@ If this feels familiar, the 4-Week Experience is a private, non-clinical coachin
         question: 'Is this the same as therapy?',
         answer:
           'No. Coaching supports everyday patterns and decisions. If your distress is heavy or constant, a licensed professional is a good step.',
+      },
+      {
+        question: 'How do I know if I am burned out or just lost?',
+        answer:
+          'Burnout usually brings exhaustion, detachment, and a drop in meaning, even for things you used to enjoy. Feeling lost is more about direction. They often appear together, so rest first, then ask what you want.',
+      },
+      {
+        question: 'What if I feel lost after a big life event, such as a loss or a move?',
+        answer:
+          'Big events remove routines and roles, and they can wake up old patterns. Rebuild one small routine first, such as sleep or a daily walk, and give yourself time before you make large decisions.',
+      },
+      {
+        question: 'How long does it take to rebuild direction?',
+        answer:
+          'It varies. Many people feel a clearer sense of direction after a few months of small, regular experiments, because direction is built from real information, not from a single decision.',
       },
     ],
   },
