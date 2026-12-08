@@ -363,4 +363,37 @@ export const exercises: Record<string, ExerciseData> = {
     ],
     closing: 'Review your lists at the end of the month.',
   },
+  'people-pleasing-perfectionism': {
+    title: 'Find your lead pattern',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write one recent moment when you said yes and wanted to say no, one when you polished or avoided something, and one when you pulled back from something good.',
+      'For each, write the trigger and what you feared.',
+      'Circle the pattern that costs you most right now.',
+      'Choose one small pause or new response for it, and write when you will use it this week.',
+      'At the end of the week, write what changed.',
+    ],
+  },
+  'life-direction-identity-starting-over': {
+    title: 'Where you are and the next step',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write which of the four statements above sounds most like you.',
+      'Write three things in your life that still feel like you, and three that no longer fit.',
+      'Choose one small experiment for the next seven days.',
+      'Write what you want to learn from it.',
+      'After you try it, write what energized you, what drained you, and what surprised you.',
+    ],
+  },
+  'self-worth-self-esteem-failure': {
+    title: 'Worth apart from performance',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write which statement above sounds most like you.',
+      'Write three qualities that are true of you even on a day when you accomplish little, with one recent example of each.',
+      'Write one decision you made and kept this week, and what it says about you.',
+      'Choose one small risk for the next seven days, and write when you will take it.',
+      'After you take it, write what happened and what you learned.',
+    ],
+  },
 }
