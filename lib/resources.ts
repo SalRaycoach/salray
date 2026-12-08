@@ -156,7 +156,7 @@ Make the new response small and specific: "When I feel criticized, I will say, '
 
 Progress is rarely dramatic. It looks like catching the pattern a little earlier each week, recovering faster after a slip, and feeling less shame about it. The reaction may still appear. What changes is how long it controls you.
 
-## When extra support helps
+## When professional clinical care may be appropriate
 
 If your reactions feel overwhelming, frighten you, or interfere with daily life, speaking with a licensed professional is a good step. Coaching helps you work with patterns of everyday life, but it does not replace clinical care.
 
