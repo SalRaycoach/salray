@@ -48,6 +48,12 @@ const ARTICLE_MERGES = [
   ['/resources/overthinking-emotional-overload/why-do-i-feel-anxious-for-no-reason', '/resources/overthinking-emotional-overload/anxiety-symptoms-chronic-anxiety/'],
   ['/resources/overthinking-emotional-overload/why-do-i-wake-up-anxious-every-morning', '/resources/overthinking-emotional-overload/anxiety-symptoms-chronic-anxiety/'],
   ['/resources/high-functioning-anxiety/can-anxiety-cause-physical-symptoms-when-i-look-calm', '/resources/overthinking-emotional-overload/anxiety-symptoms-chronic-anxiety/'],
+  ['/resources/relationships-boundaries/repairing-a-conversation-after-an-argument', '/resources/relationships-boundaries/a-five-minute-pause-before-you-respond/'],
+  ['/resources/relationships-boundaries/simple-words-for-saying-no-without-overexplaining', '/resources/relationships-boundaries/a-five-minute-pause-before-you-respond/'],
+  ['/resources/relationships-boundaries/a-gentle-thirty-day-plan-for-practicing-new-relationship-habits', '/resources/relationships-boundaries/a-simple-relationship-pattern-map/'],
+  ['/resources/relationships-boundaries/reflecting-on-relationships-without-spiraling-into-self-blame', '/resources/relationships-boundaries/a-simple-relationship-pattern-map/'],
+  ['/resources/relationships-boundaries/rebuilding-self-trust-through-small-decisions', '/resources/relationships-boundaries/a-week-of-small-ways-to-reconnect-with-yourself/'],
+  ['/resources/relationships-boundaries/when-your-partner-needs-space-and-you-feel-anxious', '/resources/relationships-boundaries/a-week-of-small-ways-to-reconnect-with-yourself/'],
 ]
 
 const nextConfig = {

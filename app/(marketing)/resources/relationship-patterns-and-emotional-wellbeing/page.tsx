@@ -39,14 +39,14 @@ const usingText = "Each numbered pair contains a broad guide and a practical com
 const groups: { n: number; title: string; pillar?: string; companion: string }[] = [
   { n: 1, title: "Recognizing recurring patterns", pillar: "why-you-keep-repeating-the-same-relationship-pattern", companion: "a-simple-relationship-pattern-map" },
   { n: 2, title: "Working with intense emotions", pillar: "emotional-regulation-when-relationship-feelings-become-overwhelming", companion: "a-five-minute-pause-before-you-respond" },
-  { n: 3, title: "Understanding attachment", pillar: "understanding-attachment-without-turning-it-into-a-label", companion: "when-your-partner-needs-space-and-you-feel-anxious" },
+  { n: 3, title: "Understanding attachment", pillar: "understanding-attachment-without-turning-it-into-a-label", companion: "a-week-of-small-ways-to-reconnect-with-yourself" },
   { n: 4, title: "Choosing emotionally available partners", pillar: "choosing-partners-who-can-meet-you-emotionally", companion: "chemistry-and-consistency-in-early-dating" },
   { n: 5, title: "Keeping your own identity", pillar: "how-to-stay-connected-to-yourself-in-a-relationship", companion: "a-week-of-small-ways-to-reconnect-with-yourself" },
-  { n: 6, title: "Setting boundaries", pillar: "how-to-set-emotional-boundaries-without-guilt", companion: "simple-words-for-saying-no-without-overexplaining" },
-  { n: 7, title: "Expressing needs and repairing conflict", pillar: "expressing-your-needs-without-anger-or-shutting-down", companion: "repairing-a-conversation-after-an-argument" },
-  { n: 8, title: "Exploring family influences", companion: "reflecting-on-relationships-without-spiraling-into-self-blame" },
-  { n: 9, title: "Rebuilding self-worth and self-trust", pillar: "rebuilding-your-self-worth-after-painful-relationships", companion: "rebuilding-self-trust-through-small-decisions" },
-  { n: 10, title: "Practicing change", pillar: "turning-relationship-awareness-into-lasting-change", companion: "a-gentle-thirty-day-plan-for-practicing-new-relationship-habits" },
+  { n: 6, title: "Setting boundaries", pillar: "how-to-set-emotional-boundaries-without-guilt", companion: "a-five-minute-pause-before-you-respond" },
+  { n: 7, title: "Expressing needs and repairing conflict", pillar: "expressing-your-needs-without-anger-or-shutting-down", companion: "a-five-minute-pause-before-you-respond" },
+  { n: 8, title: "Exploring family influences", companion: "a-simple-relationship-pattern-map" },
+  { n: 9, title: "Rebuilding self-worth and self-trust", pillar: "rebuilding-your-self-worth-after-painful-relationships", companion: "a-week-of-small-ways-to-reconnect-with-yourself" },
+  { n: 10, title: "Practicing change", pillar: "turning-relationship-awareness-into-lasting-change", companion: "a-simple-relationship-pattern-map" },
 ]
 
 function articleLink(slug: string) {
