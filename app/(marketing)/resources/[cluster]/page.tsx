@@ -54,7 +54,17 @@ export default function ClusterPage({ params }: { params: { cluster: string } })
       </nav>
 
       <h1 className="font-display text-4xl text-charcoal mb-4 max-w-2xl">{cluster.name}</h1>
-      <p className="font-body text-lg text-charcoal/80 leading-relaxed max-w-2xl mb-12">{cluster.description}</p>
+      {cluster.intro && cluster.intro.length > 0 ? (
+        <div className="max-w-2xl mb-12 space-y-5">
+          {cluster.intro.map((paragraph) => (
+            <p key={paragraph} className="font-body text-lg text-charcoal/80 leading-relaxed">
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      ) : (
+        <p className="font-body text-lg text-charcoal/80 leading-relaxed max-w-2xl mb-12">{cluster.description}</p>
+      )}
 
       {pillars.length > 0 && (
         <section className="mb-12">
