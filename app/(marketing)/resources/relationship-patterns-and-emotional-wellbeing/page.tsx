@@ -56,7 +56,7 @@ function articleLink(slug: string) {
 }
 
 export default function RelationshipPatternsGuidePage() {
-  const itemList = groups.flatMap((g) => [g.pillar, g.companion].filter((s): s is string => Boolean(s)))
+  const itemList = [...new Set(groups.flatMap((g) => [g.pillar, g.companion].filter((s): s is string => Boolean(s))))]
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
