@@ -304,4 +304,63 @@ export const exercises: Record<string, ExerciseData> = {
       'Review them at the end of the week.',
     ],
   },
+  'link-between-perfectionism-and-fear-of-rejection': {
+    title: 'Predict and compare',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Choose something you have been polishing or hiding.',
+      'Write what you fear will happen if it is not perfect.',
+      'Share it, or send it, as it is, today.',
+      'Write what actually happened.',
+      'Write one sentence about what this shows you about the fear.',
+    ],
+    closing: 'Repeat with a slightly bigger share next week.',
+  },
+  'fear-of-failure-why-its-not-about-the-outcome': {
+    title: 'What failure would mean',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write something you are avoiding because you might fail.',
+      'Finish the sentence three times: "If I fail, it means ___."',
+      'Write the smallest version of the task you could try this week.',
+      'Do it, and write what worked, what did not, and what you will try next.',
+      'Write one sentence about what this shows about your ability to take risks.',
+    ],
+  },
+  'why-do-i-keep-doubting-myself': {
+    title: 'Decide first',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Choose one small decision you face today.',
+      'Write what you think, and why, before asking anyone.',
+      'Set a time limit and decide within it.',
+      'Keep the decision for the whole day.',
+      'Write how it went and what it says about your judgment.',
+    ],
+    closing: 'Add a new line to your record each day this week.',
+  },
+  'why-cant-i-let-go-of-the-past': {
+    title: 'Give it a place',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write a few lines about what keeps replaying: what happened and what you believe it means.',
+      'Write one different question that has an answer in the present.',
+      'Answer it.',
+      'Choose a return practice and write when you will use it.',
+      'Close the page, and decide where you will keep it.',
+    ],
+    closing: 'Use the return practice each time the replay starts this week.',
+  },
+  'feeling-lost-at-40-or-50-not-behind': {
+    title: 'Less of, more of',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write three things you want less of in your life.',
+      'Write three things you want more of.',
+      'Write one thing you have postponed that still matters to you.',
+      'Choose one small experiment for this month and write when you will start.',
+      'After the first try, write what energized you and what drained you.',
+    ],
+    closing: 'Review your lists at the end of the month.',
+  },
 }
