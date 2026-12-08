@@ -169,4 +169,63 @@ export const exercises: Record<string, ExerciseData> = {
     ],
     closing: 'Repeat with one new situation each week.',
   },
+  'why-big-life-changes-trigger-old-patterns': {
+    title: 'The two columns',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Name the change you are going through.',
+      'Write the reaction you notice, and what it reminds you of.',
+      'In one column, write what the old pattern says. In the other, write what the situation actually requires.',
+      'Choose one routine to rebuild this week and write exactly when you will do it.',
+      'Write one thing you can do now that you could not do in the past.',
+    ],
+    closing: 'Read both columns again at the end of the week.',
+  },
+  'perfectionism-when-doing-your-best-becomes-a-trap': {
+    title: 'The "done" sentence',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Choose one task you have been polishing or delaying.',
+      'Write one sentence that describes what "done" looks like for it.',
+      'Set a timer for the time you will allow, and write it down.',
+      'When the timer ends, send or submit it as it is.',
+      'Write what you feared, and what actually happened.',
+    ],
+    closing: 'Repeat with a different task tomorrow.',
+  },
+  'why-do-i-seek-validation-from-everyone': {
+    title: 'Your voice first',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Think of something you did today. Before you think about what others would say, write what you think of it.',
+      'Write one reason you did it that has nothing to do with approval.',
+      'Choose one small moment this week where you will state a preference without softening it.',
+      'After you do it, write what you felt and what actually happened.',
+    ],
+    closing: 'Repeat daily for a week.',
+  },
+  'why-saying-no-feels-physically-uncomfortable': {
+    title: 'Feel it, then choose',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Think of a request you might receive this week that you would like to decline.',
+      'Write where you expect to feel it in your body.',
+      'Write your pause phrase and your short no.',
+      'When the moment comes, breathe out slowly three times, then use your phrase.',
+      'Afterward, write what you felt, what you chose, and what actually happened.',
+    ],
+    closing: 'Choose a slightly bigger no next week.',
+  },
+  'limiting-beliefs-the-quiet-rules-that-run-decisions': {
+    title: 'One belief, one experiment',
+    intro: 'Take ten minutes.',
+    steps: [
+      'Write one thing you avoid or hold back from.',
+      'Finish the sentence: "I do not do it because I believe ...".',
+      'Write one piece of evidence for and one against the belief.',
+      'Design one small experiment that you can do this week, and write when.',
+      'After you do it, write what happened, compared to what the belief predicted.',
+    ],
+    closing: 'Repeat with the same belief in a different setting next week.',
+  },
 }
